@@ -1,27 +1,19 @@
 # The Unanswered Ledger
 
-An AI-assisted documentary production system for evidence-led mystery videos. Built for Claude Code, Python 3.11+, and FFmpeg.
+Evidence-led documentary production toolkit for **THE UNANSWERED LEDGER**. Built for Claude Code, Python 3.11+, and FFmpeg.
 
-**Editorial promise:** Real mysteries. Evidence. Questions that remain.
+**REAL MYSTERIES. EVIDENCE. QUESTIONS THAT REMAIN.**
 
-## What it does
+## Included
+- 8 specialist Claude Code agents: researcher, fact-checker, story editor, scriptwriter, visual producer, audio producer, video editor, publisher.
+- 6 project slash commands: `/new-episode`, `/research`, `/write`, `/review`, `/render`, `/package`.
+- 4 reusable skills covering research, writing, visual rights, and YouTube packaging.
+- Python CLI for episode scaffolding, structural validation, and basic FFmpeg still-image assembly.
+- Source register, claim ledger, rights tracking, and mandatory human approval gates.
 
-- Coordinates specialist Claude Code agents for research, fact-checking, storytelling, visuals, audio, editing, and publishing.
-- Keeps a claim ledger and source register for every episode.
-- Creates a repeatable episode workspace with human approval gates.
-- Validates production assets and renders a basic narrated video with FFmpeg.
-- Prepares publishing metadata without automatically uploading or publishing.
+This is an assistant for creating documentary videos, not an autonomous publisher. No upload or publication is performed.
 
-This is a production assistant, not an autonomous publisher. A human must approve factual claims, rights, final export, and publication.
-
-## Requirements
-
-- Claude Code (current version; project-level `.claude/` configuration)
-- Python 3.11+
-- FFmpeg available on PATH for rendering
-- Optional: a TTS provider, image-generation provider, stock-media service, or local tools. No paid provider is required by the core project.
-
-## Quick start
+## Install
 
 ```bash
 git clone https://github.com/LGustavos/the-unanswered-ledger.git
@@ -29,72 +21,45 @@ cd the-unanswered-ledger
 python -m venv .venv
 # Linux/macOS
 source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 python -m pip install -e .
-python -m ledger init-episode 001-flannan-isles
+claude
 ```
 
-Open the repository in Claude Code. Suggested first session:
+Requirements: Claude Code, Python 3.11+, Git. FFmpeg is needed only to render. Core Python package has no external dependencies.
 
-1. `/ledger:research 001-flannan-isles`
-2. Review and complete `episodes/001-flannan-isles/research/`.
-3. `/ledger:write 001-flannan-isles`
-4. `/ledger:review 001-flannan-isles`
-5. Create narration and visual assets; fill `production/timeline.json`.
-6. `/ledger:render 001-flannan-isles`
-
-Commands are also documented in `docs/WORKFLOW.md`.
-
-## Project commands
-
-- `/ledger:new-episode <slug>`
-- `/ledger:research <slug>`
-- `/ledger:write <slug>`
-- `/ledger:review <slug>`
-- `/ledger:render <slug>`
-- `/ledger:package <slug>`
-
-## CLI
+## First test
 
 ```bash
-python -m ledger init-episode 001-flannan-isles
-python -m ledger check episodes/001-flannan-isles
-python -m ledger render episodes/001-flannan-isles
+ledger init-episode 001-flannan-isles
+ledger check episodes/001-flannan-isles
 ```
 
-## Episode structure
+Then in Claude Code:
+1. `/research 001-flannan-isles`
+2. Review sources and claim ledger.
+3. `/write 001-flannan-isles`
+4. `/review 001-flannan-isles`
+5. Create narration and visuals; copy `timeline.example.json` to `timeline.json`.
+6. `/render 001-flannan-isles`
 
+## Commands
+- `/new-episode <slug>` — create workspace.
+- `/research <slug>` — research and claim ledger.
+- `/write <slug>` — outline and narration.
+- `/review <slug>` — factual/editorial/rights audit.
+- `/render <slug>` — local FFmpeg render.
+- `/package <slug>` — YouTube metadata and thumbnail brief.
+
+## CLI
+```bash
+ledger init-episode <slug>
+ledger check episodes/<slug>
+ledger render episodes/<slug>
 ```
-episodes/<slug>/
-  brief.md
-  research/
-    sources.md
-    claims.csv
-    research-notes.md
-  script/
-    outline.md
-    narration.md
-  production/
-    shot-list.csv
-    timeline.example.json
-    timeline.json
-    audio/
-    visuals/
-  publishing/
-    metadata.md
-    review-checklist.md
-  output/
-```
 
-## Production principles
+## Editorial safeguards
+Every material claim must map to a credible source. Separate fact, inference, disputed accounts, and speculation. Never invent quotations, documents, witness statements, or URLs. AI reconstructions must not be presented as authentic archival media. Track licenses and attribution. Review the full export and obtain human approval before publication.
 
-1. Every material factual claim must map to a credible source.
-2. Distinguish documented fact, reasonable inference, disputed account, and speculation.
-3. Never invent quotations, logbooks, witness statements, archival records, or source URLs.
-4. AI-generated reconstructions must not be presented as genuine archival footage or photographs.
-5. Record licenses and attribution for third-party assets.
-6. Avoid sensationalizing victims or presenting unsupported paranormal explanations as fact.
-7. Do not clone a living person's voice without explicit permission.
-8. Do not publish automatically. Human approval is mandatory.
-
-See [Editorial Policy](config/editorial-policy.md), [Workflow](docs/WORKFLOW.md), and [Installation](docs/INSTALLATION.md).
+See [Installation](docs/INSTALLATION.md), [Workflow](docs/WORKFLOW.md), and [Editorial Policy](config/editorial-policy.md).

@@ -1,0 +1,13 @@
+production:
+  target_runtime_minutes: 9
+  narration_language: "en-US"
+  frame: { width: 1920, height: 1080, fps: 30 }
+  audio: { sample_rate: 48000, target_lufs: -16, true_peak_dbfs: -1.5 }
+  approvals:
+    fact_check: true
+    rights_review: true
+    final_human_approval: true
+    auto_publish: false
+  render:
+    default_transition_seconds: 0.35
+    still_image_motion: "subtle_zoom"
