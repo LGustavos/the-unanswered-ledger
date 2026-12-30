@@ -1,0 +1,13 @@
+brand:
+  name: "THE UNANSWERED LEDGER"
+  handle: "@TheUnansweredLedger-w8b"
+  tagline: "REAL MYSTERIES. EVIDENCE. QUESTIONS THAT REMAIN."
+  language: "en-US"
+  audience: ["United States", "United Kingdom", "Canada", "Australia"]
+  category: "Mystery / Documentary"
+  palette:
+    midnight: "#101722"
+    slate: "#293442"
+    antique_gold: "#D2B078"
+    archive_red: "#8D3434"
+    paper: "#E7E0D2"
